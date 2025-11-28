@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:18
+    container_name: mypg
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: sql@123
+      POSTGRES_DB: testdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: student_app
+    depends_on:
+      - db
+    environment:
+      DB_NAME: testdb
+      DB_USER: postgres
+      DB_PASSWORD: sql@123
+      DB_HOST: db
+      DB_PORT: 5432
+    volumes:
+      - .:/app
+    command: python student_management.py
+
+volumes:
+  pgdata:
